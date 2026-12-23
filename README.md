@@ -53,6 +53,7 @@ The experiments were developed in Kaggle GPU notebook environments. Principal pa
 
 - `results/primary_300/`: data-minimized per-example metrics for the primary 300-question evaluation.
 - `results/overlap_filtered_280/`: sensitivity analysis on the 280-question overlap-filtered subset.
+- `results/exact_overlap_filtered_268/`: exact-overlap-controlled 268-example sensitivity subset derived from Q1. It excludes the union of 32 exact context/question matches and reuses original per-example scores; no model was retrained or re-inferred. This subset is not claimed to be free of semantic or paraphrased overlap. Its paired analysis is implemented in `analysis/statistical/exact_overlap_filtered_268_analysis.py`.
 - `results/statistical_analysis/`: reported statistical tables.
 - `results/human_evaluation/`: aggregate human-evaluation tables and figures.
 - `results/training_logs/`: PEFT training and evaluation logs.

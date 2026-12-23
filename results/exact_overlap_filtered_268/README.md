@@ -90,7 +90,7 @@ Holm-significant results in the recomputed 268-example paired analysis:
 | H4 — Backbone within RB-ICL | 10/10 |
 | H5 — Backbone × regime interaction | 10/10 |
 
-For H5, the Token F1 interaction estimate is 0.244330 (95% bootstrap CI: [0.179097, 0.310616]; Holm-adjusted p = 5.17 × 10⁻¹⁰).
+For H5, the Token F1 interaction estimate is 0.244330 (95% bootstrap CI: [0.179097, 0.310616]; Holm-adjusted p = 5.19 × 10⁻¹⁰).
 
 These are sensitivity results, not a causal estimate of the effect of removing overlap. Q1 remains the primary evaluation set, and the 268-example findings should be interpreted as a robustness check on a specifically filtered subset.
 
