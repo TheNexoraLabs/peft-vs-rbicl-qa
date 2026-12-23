@@ -1,0 +1,35 @@
+{
+  "n_rows_per_system": 268,
+  "systems": [
+    "lora",
+    "dora",
+    "lora_deepseek",
+    "dora_deepseek",
+    "rb_icl",
+    "rb_icl_deepseek"
+  ],
+  "metrics": [
+    "exact_match",
+    "token_f1",
+    "rouge1",
+    "rougeL",
+    "meteor",
+    "bertscore_precision",
+    "bertscore_recall",
+    "bertscore_f1",
+    "semantic_similarity",
+    "sacrebleu"
+  ],
+  "statistics_rows": 80,
+  "statistics_fields_verified": [
+    "effect_estimate",
+    "ci_lower",
+    "ci_upper",
+    "p",
+    "holm_adjusted_p",
+    "rank_biserial"
+  ],
+  "tolerance_abs": 5e-12,
+  "q1_q2_modified": false,
+  "analysis_script_modified": false
+}
