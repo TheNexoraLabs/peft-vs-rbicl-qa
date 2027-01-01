@@ -4,19 +4,18 @@ This repository contains research notebooks and supporting artifacts for a compa
 
 **GitHub repository:** https://github.com/TheNexoraLabs/peft-vs-rbicl-qa
 
-## Archived release and DOI
+## Software releases and DOI
 
-The current software release (**v0.1.2**) is archived on Zenodo:
-
-- **Version DOI (v0.1.2):** https://doi.org/10.5281/zenodo.24597976
-
-The previous archived release (**v0.1.1**) is also available:
-
-- **Version DOI (v0.1.1):** https://doi.org/10.5281/zenodo.24582468
+The project is archived on Zenodo. The Concept DOI identifies the software project across all archived versions:
 
 - **Concept DOI (all versions):** https://doi.org/10.5281/zenodo.24582467
 
-Use the version-specific DOI when citing or identifying the exact software snapshot. Use the Concept DOI when referring to the project across releases.
+The following version-specific DOIs identify previously archived release snapshots:
+
+- **Version DOI (v0.1.2):** https://doi.org/10.5281/zenodo.24597976
+- **Version DOI (v0.1.1):** https://doi.org/10.5281/zenodo.24582468
+
+Use the version-specific DOI displayed on Zenodo for the exact release snapshot used in a study. Do not use an earlier release's DOI to identify a later snapshot. Use the Concept DOI only when referring to the project across releases.
 
 ## Authors
 
