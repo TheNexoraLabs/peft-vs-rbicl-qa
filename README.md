@@ -6,17 +6,22 @@ This repository contains research notebooks and supporting artifacts for a compa
 
 ## Software releases and DOI
 
-The project is archived on Zenodo. The Concept DOI identifies the software project across all archived versions:
+The current archived software release is **v0.1.3**:
+
+- **Version DOI (v0.1.3):** https://doi.org/10.5281/zenodo.25880078
+- **GitHub release:** https://github.com/TheNexoraLabs/peft-vs-rbicl-qa/releases/tag/0.1.3
+- **Zenodo record:** https://zenodo.org/records/25880078
+
+The Concept DOI identifies the project across all archived versions:
 
 - **Concept DOI (all versions):** https://doi.org/10.5281/zenodo.24582467
 
-The following version-specific DOIs identify previously archived release snapshots:
+Earlier version-specific DOIs identify immutable historical snapshots:
 
 - **Version DOI (v0.1.2):** https://doi.org/10.5281/zenodo.24597976
 - **Version DOI (v0.1.1):** https://doi.org/10.5281/zenodo.24582468
 
-Use the version-specific DOI displayed on Zenodo for the exact release snapshot used in a study. Do not use an earlier release's DOI to identify a later snapshot. Use the Concept DOI only when referring to the project across releases.
-
+Use the version-specific DOI for the exact software snapshot used in a study. Use the Concept DOI only when referring to the project across releases.
 ## Authors
 
 - **Mahsima Ebrahimi Moghadam** — National University of Skills (NUS), Tehran, Iran. Equal contribution.
