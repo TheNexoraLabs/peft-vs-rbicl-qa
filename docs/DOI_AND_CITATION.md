@@ -1,19 +1,19 @@
 # Zenodo DOI and citation guidance
 
-The current GitHub software release (**v0.1.2**) is archived on Zenodo.
+The repository has archived software releases on Zenodo. The Concept DOI identifies the project across all versions:
 
-- **Version-specific DOI for v0.1.2:** https://doi.org/10.5281/zenodo.24597976
 - **Concept DOI (all versions):** https://doi.org/10.5281/zenodo.24582467
 
-The previous archived release (**v0.1.1**) remains available with its own immutable version-specific DOI:
+The following version-specific DOIs identify archived immutable snapshots:
 
+- **Version-specific DOI for v0.1.2:** https://doi.org/10.5281/zenodo.24597976
 - **Version-specific DOI for v0.1.1:** https://doi.org/10.5281/zenodo.24582468
 
 ## Which DOI should I cite?
 
-Use the version-specific DOI when citing or describing the exact software snapshot used in a study. For work based on release v0.1.2, cite **10.5281/zenodo.24597976**. Use the Concept DOI when referring to the software project across releases rather than to one exact snapshot.
+Use the version-specific DOI shown on the Zenodo record for the exact software snapshot used in a study. Do not use an earlier release's DOI to identify a later software snapshot. Use the Concept DOI when referring to the project across releases rather than to one exact version.
 
-## BibTeX example for the current release (v0.1.2)
+## Historical BibTeX example for release v0.1.2
 
 ```bibtex
 @software{moghadam2026peft_rbicl_zenodo,
@@ -31,4 +31,4 @@ Use the version-specific DOI when citing or describing the exact software snapsh
 }
 ```
 
-For a manuscript using a numbered Springer bibliography style, the entry may need to be adapted to the selected BibTeX style (for example, `@misc` instead of `@software`). Preserve the version-specific DOI and release number.
+For a manuscript using a numbered Springer bibliography style, the entry may need to be adapted to the selected BibTeX style (for example, `@misc` instead of `@software`). Preserve the version-specific DOI and release number for the archived snapshot being cited.
