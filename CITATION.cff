@@ -7,9 +7,13 @@ title: >-
   In-Context Learning for Large Language Model-Based Question Answering
 type: software
 version: 0.1.3
+date-released: 2027-01-01
 license: MIT
 repository-code: "https://github.com/TheNexoraLabs/peft-vs-rbicl-qa"
 identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25880078
+    description: Version-specific DOI for release 0.1.3.
   - type: doi
     value: 10.5281/zenodo.24582467
     description: Concept DOI representing all versions of this software repository.
