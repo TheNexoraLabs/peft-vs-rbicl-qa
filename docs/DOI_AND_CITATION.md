@@ -17,7 +17,7 @@ Use the version-specific DOI when citing or describing the exact software snapsh
 
 ```bibtex
 @software{moghadam2026peft_rbicl_zenodo,
-  author       = {Moghadam, Mahsima Ebrahimi and
+  author       = {Ebrahimi Moghadam, Mahsima and
                   Mousavi, Seyyed Amir Hossein and
                   AbbasiRad, Ensieh},
   title        = {A Systematic Comparison of Parameter-Efficient Fine-Tuning and
