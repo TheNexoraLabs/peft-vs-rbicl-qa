@@ -22,6 +22,7 @@ Earlier version-specific DOIs identify immutable historical snapshots:
 - **Version DOI (v0.1.1):** https://doi.org/10.5281/zenodo.24582468
 
 Use the version-specific DOI for the exact software snapshot used in a study. Use the Concept DOI only when referring to the project across releases.
+
 ## Authors
 
 - **Mahsima Ebrahimi Moghadam** — National University of Skills (NUS), Tehran, Iran. Equal contribution.
@@ -63,7 +64,7 @@ The experiments were developed in Kaggle GPU notebook environments. Principal pa
 - `results/training_logs/`: PEFT training and evaluation logs.
 - `results/resource_usage/`: computational-cost workbook, GPU memory measurements, training timers, QA inference cell measurements, and Notebook run metadata.
 
-All six QA timing values in the current computational-cost table cover the same 300-question Q1 test set. Four PEFT QA notebooks were matched to the corresponding model by exact row-wise prediction equality (300/300 for each). The RB-ICL values come from Jupyter execution metadata for the 300-query Retrieval+Generation cells, cross-checked against explicit internal timers. See `docs/RUNTIME_MEASUREMENT_PROVENANCE.md` and `docs/QA_INFERENCE_TIMING_AUDIT.md` for exact timer boundaries and timestamps.
+All six QA timing values in the current computational-cost table cover the same 300-question Q1 test set. Four PEFT QA notebooks were matched to the corresponding model by exact row-wise prediction equality (300/300 for each). The RB-ICL values come from Jupyter execution metadata for the 300-query Retrieval+Generation cells, cross-checked against explicit internal timers. See `docs/RUNTIME_MEASUREMENT_PROVENANCE.md` and `results/resource_usage/runtime_measurement_sources.csv` for exact timer boundaries, timestamps, and measurement provenance.
 
 The compact public per-example result files omit benchmark context, question, reference-answer text, and generated answer text. Raw annotation-level files and model weights are not redistributed.
 

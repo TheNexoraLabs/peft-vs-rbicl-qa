@@ -3,20 +3,19 @@
 
 Version 8 consolidates the separate lexical (v3), semantic (v4), and
 computational-cost/memory (v7) figure scripts into one reproducible script.
-It updates the retrieval-based labels to RB-ICL and uses the final
-Q1 timing and GPU-memory values documented in:
-
-- results/resource_usage/runtime_measurement_sources.csv
-- results/resource_usage/peak_gpu_memory.csv
+It uses the final RB-ICL labels and validated Q1 values. The corresponding
+repository sources are results/primary_300/,
+results/resource_usage/runtime_measurement_sources.csv, and
+results/resource_usage/peak_gpu_memory.csv.
 
 Outputs (each as PDF and 300-dpi PNG):
   - lexical_performance_comparison
   - semantic_performance_comparison
   - computational_cost_and_memory_comparison
 
-Run from the repository root:
-  python analysis/visualization/create_grouped_bar_8.py
-  python analysis/visualization/create_grouped_bar_8.py --output-dir "C:/path/to/article/figures"
+Run from any working directory:
+  python create_grouped_bar_8.py
+  python create_grouped_bar_8.py --output-dir "C:/path/to/article/figures"
 """
 
 from __future__ import annotations
@@ -59,11 +58,11 @@ SEMANTIC_METRICS = {
     "Semantic Similarity": [0.8070, 0.8066, 0.7562, 0.7532, 0.6881, 0.4814],
 }
 
-# Final Q1 training/adaptation and QA runtime values from
-# results/resource_usage/runtime_measurement_sources.csv. Training durations
-# are reported for the four PEFT systems; RB-ICL has no training/adaptation
-# stage (N/A). QA runtimes cover the 300-question Q1 inference cells.
-# Times are stored in seconds in the CSV and converted to minutes for plotting.
+# Final Q1 timing values are taken from the validated runtime provenance in
+# results/resource_usage/runtime_measurement_sources.csv. Peak allocated GPU
+# memory is sourced from results/resource_usage/peak_gpu_memory.csv. The
+# stored timing values are seconds and are converted to minutes for plotting.
+# RB-ICL has no training/adaptation stage (N/A).
 TRAINING_SECONDS = [13531.81, 31531.08, 15151.93, 32551.80, np.nan, np.nan]
 QA_SECONDS = [
     1467.630650,
@@ -77,6 +76,9 @@ PEAK_GPU_ALLOCATED_GB = [11.622, 13.106, 11.866, 13.350, 7.171, 7.414]
 
 TRAINING_MINUTES = [value / 60 if not np.isnan(value) else np.nan for value in TRAINING_SECONDS]
 QA_MINUTES = [value / 60 for value in QA_SECONDS]
+
+# Use one consistent font size across every text element in all three figures.
+FIGURE_FONT_SIZE = 18
 
 
 def _validate_data() -> None:
@@ -126,19 +128,20 @@ def make_lexical_figure(output_dir: Path) -> None:
         offset = (i - (n_metrics - 1) / 2) * bar_width
         ax.bar(x + offset, values, width=bar_width, label=metric)
 
-    ax.set_xlabel("Configuration", fontsize=12)
-    ax.set_ylabel("Score", fontsize=12)
+    ax.set_xlabel("Configuration", fontsize=FIGURE_FONT_SIZE)
+    ax.set_ylabel("Score", fontsize=FIGURE_FONT_SIZE)
     ax.set_title(
         "Lexical Performance Comparison Across Configurations",
-        fontsize=15,
+        fontsize=FIGURE_FONT_SIZE,
         fontweight="bold",
     )
     ax.set_xticks(x)
-    ax.set_xticklabels(SYSTEMS, rotation=20, ha="right")
+    ax.set_xticklabels(SYSTEMS, rotation=20, ha="right", fontsize=FIGURE_FONT_SIZE)
+    ax.tick_params(axis="y", labelsize=FIGURE_FONT_SIZE)
     ax.set_ylim(0, 0.8)
     ax.grid(axis="y", linestyle="--", alpha=0.4)
     ax.set_axisbelow(True)
-    ax.legend(fontsize=10)
+    ax.legend(fontsize=FIGURE_FONT_SIZE)
     fig.tight_layout()
     _save_figure(fig, output_dir, "lexical_performance_comparison", "Lexical performance comparison")
 
@@ -152,19 +155,20 @@ def make_semantic_figure(output_dir: Path) -> None:
         offset = (i - 0.5) * bar_width
         ax.bar(x + offset, values, width=bar_width, label=metric)
 
-    ax.set_xlabel("Configuration", fontsize=12)
-    ax.set_ylabel("Score", fontsize=12)
+    ax.set_xlabel("Configuration", fontsize=FIGURE_FONT_SIZE)
+    ax.set_ylabel("Score", fontsize=FIGURE_FONT_SIZE)
     ax.set_title(
         "Semantic Performance Comparison Across Configurations",
-        fontsize=15,
+        fontsize=FIGURE_FONT_SIZE,
         fontweight="bold",
     )
     ax.set_xticks(x)
-    ax.set_xticklabels(SYSTEMS, rotation=20, ha="right")
+    ax.set_xticklabels(SYSTEMS, rotation=20, ha="right", fontsize=FIGURE_FONT_SIZE)
+    ax.tick_params(axis="y", labelsize=FIGURE_FONT_SIZE)
     ax.set_ylim(0, 0.9)
     ax.grid(axis="y", linestyle="--", alpha=0.4)
     ax.set_axisbelow(True)
-    ax.legend(fontsize=10)
+    ax.legend(fontsize=FIGURE_FONT_SIZE)
     fig.tight_layout()
     _save_figure(fig, output_dir, "semantic_performance_comparison", "Semantic performance comparison")
 
@@ -188,13 +192,14 @@ def make_computational_figure(output_dir: Path) -> None:
         width=bar_width,
         label="QA Runtime",
     )
-    ax1.set_title("(a) Runtime Comparison", fontsize=14, fontweight="bold")
-    ax1.set_ylabel("Runtime (minutes)", fontsize=12)
+    ax1.set_title("(a) Runtime Comparison", fontsize=FIGURE_FONT_SIZE, fontweight="bold")
+    ax1.set_ylabel("Runtime (minutes)", fontsize=FIGURE_FONT_SIZE)
     ax1.set_xticks(x)
     ax1.set_xticklabels(SYSTEMS, rotation=20, ha="right")
+    ax1.tick_params(axis="both", labelsize=FIGURE_FONT_SIZE)
     ax1.grid(axis="y", linestyle="--", alpha=0.4)
     ax1.set_axisbelow(True)
-    ax1.legend(fontsize=10)
+    ax1.legend(fontsize=FIGURE_FONT_SIZE)
 
     finite_times = [v for v in TRAINING_MINUTES + QA_MINUTES if np.isfinite(v)]
     ymax = max(finite_times) * 1.17
@@ -203,7 +208,7 @@ def make_computational_figure(output_dir: Path) -> None:
     for bar, value in zip(bars_train, TRAINING_MINUTES):
         xpos = bar.get_x() + bar.get_width() / 2
         if np.isnan(value):
-            ax1.text(xpos, ymax * 0.015, "N/A", ha="center", va="bottom", fontsize=9)
+            ax1.text(xpos, ymax * 0.015, "N/A", ha="center", va="bottom", fontsize=FIGURE_FONT_SIZE)
         else:
             ax1.text(
                 xpos,
@@ -211,7 +216,7 @@ def make_computational_figure(output_dir: Path) -> None:
                 f"{value:.1f}",
                 ha="center",
                 va="bottom",
-                fontsize=9,
+                fontsize=FIGURE_FONT_SIZE,
             )
 
     for bar, value in zip(bars_qa, QA_MINUTES):
@@ -221,17 +226,18 @@ def make_computational_figure(output_dir: Path) -> None:
             f"{value:.1f}",
             ha="center",
             va="bottom",
-            fontsize=9,
+            fontsize=FIGURE_FONT_SIZE,
         )
 
     # Panel (b): peak allocated GPU memory.
     ax2 = axes[1]
     bars_memory = ax2.bar(x, PEAK_GPU_ALLOCATED_GB)
-    ax2.set_title("(b) Peak GPU Memory Usage", fontsize=14, fontweight="bold")
-    ax2.set_xlabel("Configuration", fontsize=12)
-    ax2.set_ylabel("Peak Allocated GPU Memory (GB)", fontsize=12)
+    ax2.set_title("(b) Peak GPU Memory Usage", fontsize=FIGURE_FONT_SIZE, fontweight="bold")
+    ax2.set_xlabel("Configuration", fontsize=FIGURE_FONT_SIZE)
+    ax2.set_ylabel("Peak Allocated GPU Memory (GB)", fontsize=FIGURE_FONT_SIZE)
     ax2.set_xticks(x)
     ax2.set_xticklabels(SYSTEMS, rotation=20, ha="right")
+    ax2.tick_params(axis="both", labelsize=FIGURE_FONT_SIZE)
     ax2.set_ylim(0, max(PEAK_GPU_ALLOCATED_GB) + 2)
     ax2.grid(axis="y", linestyle="--", alpha=0.4)
     ax2.set_axisbelow(True)
@@ -243,10 +249,10 @@ def make_computational_figure(output_dir: Path) -> None:
             f"{value:.3f}",
             ha="center",
             va="bottom",
-            fontsize=10,
+            fontsize=FIGURE_FONT_SIZE,
         )
 
-    fig.suptitle("Computational Cost and GPU Memory Usage", fontsize=16, fontweight="bold", y=0.98)
+    fig.suptitle("Computational Cost and GPU Memory Usage", fontsize=FIGURE_FONT_SIZE, fontweight="bold", y=0.98)
     fig.tight_layout(rect=[0, 0, 1, 0.96])
     _save_figure(
         fig,
